@@ -492,3 +492,14 @@ a:hover { color: var(--enllac-hover); text-decoration-thickness: 2px; }
 .apunt details > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
 .apunt details > :last-child { margin-bottom: 1rem; }
 @media print { .apunt details > :not(summary) { display: block; } }
+
+/* Requadre d'alerta: errors greus que no donen error (UPDATE/DELETE sense WHERE...).
+   Ús en markdown: {: .alerta} just després del blockquote */
+.apunt blockquote.alerta {
+  background: var(--ko-fons);
+  border-left: 6px solid var(--ko);
+  padding: 1rem 1.25rem;
+}
+.apunt blockquote.alerta > p:first-child strong:first-child {
+  display: block; font-family: var(--font-titol); font-size: 1.1rem; color: var(--ko);
+}
