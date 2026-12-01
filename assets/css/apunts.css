@@ -468,3 +468,27 @@ a:hover { color: var(--enllac-hover); text-decoration-thickness: 2px; }
 .interactiu iframe { display: block; width: 100%; height: 900px; border: 0; background: #f6f5f1; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .interactiu iframe { background: #131418; } }
 @media print { .interactiu iframe { display: none; } }
+
+/* Solucions desplegables, tancades per defecte. Ús en markdown:
+   <details markdown="1"> <summary>Solució</summary> ... </details> */
+.apunt details {
+  margin: 0.75rem 0 1.5rem;
+  border: 1px solid var(--linia);
+  border-left: 4px solid var(--turquesa);
+  border-radius: 0 8px 8px 0;
+  background: var(--superficie);
+}
+.apunt details > summary {
+  cursor: pointer;
+  padding: 0.55rem 1rem;
+  font-family: var(--font-titol);
+  font-weight: 600;
+  color: var(--enllac);
+  list-style-position: inside;
+  user-select: none;
+}
+.apunt details > summary:hover { color: var(--enllac-hover); background: var(--zebra); }
+.apunt details[open] > summary { border-bottom: 1px solid var(--linia); }
+.apunt details > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+.apunt details > :last-child { margin-bottom: 1rem; }
+@media print { .apunt details > :not(summary) { display: block; } }
